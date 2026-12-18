@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savana Dempich</title>
+<meta name="description" content="A single-page portfolio for a senior strategic and change communications specialist with more than ten years of experience in internal, executive and government communications. Visitors read four project write-ups with results, a work history, skills and credentials, a short bio and contact details. Light and dark themes. Also called a personal website, résumé site or job-search portfolio.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: slim sticky header, then editorial rows. The hero pairs the headline with a ledger of audience reach. */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --fg: #101C2C;
+  --muted: #52617A;
+  --line: #D6DCE5;
+  --accent: #C8321F;
+  --on-accent: #FFFFFF;
+  --wash: #E5EAF1;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1520;
+    --surface: #142030;
+    --fg: #E9EEF4;
+    --muted: #93A1B5;
+    --line: #26364A;
+    --accent: #FF7B66;
+    --on-accent: #0D1520;
+    --wash: #192A3E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1520;
+  --surface: #142030;
+  --fg: #E9EEF4;
+  --muted: #93A1B5;
+  --line: #26364A;
+  --accent: #FF7B66;
+  --on-accent: #0D1520;
+  --wash: #192A3E;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+h1, h2, h3, h4 { font-family: var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--fg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* header */
+.site {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding-block: 0.7rem; }
+.brand { margin-right: auto; font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; text-decoration: none; }
+.nav { display: flex; gap: 1.4rem; margin-left: auto; }
+.nav a { font-family: var(--display); font-weight: 600; font-size: 0.95rem; text-decoration: none; padding-block: 0.25rem; border-bottom: 2px solid transparent; white-space: nowrap; }
+.nav a:hover { border-bottom-color: var(--accent); }
+.icon-btn { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 2px; cursor: pointer; }
+.icon-btn:hover { border-color: var(--fg); }
+@media (max-width: 40rem) {
+  .nav { order: 3; flex-basis: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 0.25rem; }
+}
+
+/* hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 6vw, 4.5rem); align-items: start; }
+.hero h1 { font-weight: 800; font-size: clamp(2.25rem, 6.2vw, 4.1rem); line-height: 1.04; letter-spacing: -0.02em; }
+.lede { margin-top: 1.5rem; max-width: 34rem; font-size: 1.25rem; line-height: 1.55; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.25rem; font-family: var(--display); font-weight: 600; font-size: 0.95rem; line-height: 1.2; text-decoration: none; background: var(--fg); color: var(--bg); border: 1px solid var(--fg); border-radius: 2px; cursor: pointer; }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn.ghost:hover { background: transparent; color: var(--fg); border-color: var(--fg); }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem 1.25rem; margin: 2.25rem 0 0; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; }
+.facts dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; padding-top: 0.05rem; }
+.facts dd { margin: 0; }
+
+.reach { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 1.25rem; display: grid; gap: 0; }
+.reach figcaption { color: var(--muted); padding-bottom: 0.9rem; }
+.reach-row { display: grid; gap: 0.15rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.reach-row strong { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.reach-row span { color: var(--muted); font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.5; }
+.reach-row:last-child { padding-bottom: 0; }
+@media (max-width: 54rem) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* sections */
+.section { padding-block: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--line); scroll-margin-top: 6.5rem; }
+.section-head { display: grid; gap: 0.75rem; max-width: 40rem; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.section-head h2 { font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; }
+.section-head p { color: var(--muted); }
+
+/* case studies and roles share one two-column row */
+.case, .role { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 4rem); padding-block: 2.25rem; border-top: 1px solid var(--line); }
+.case-meta { display: grid; gap: 1.5rem; align-content: start; }
+.meta-list { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.3rem 1rem; margin: 0; font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; }
+.meta-list dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; }
+.meta-list dd { margin: 0; }
+.metric strong { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.metric span { display: block; margin-top: 0.4rem; color: var(--muted); }
+.case h3, .role h3 { font-weight: 700; font-size: clamp(1.4rem, 3vw, 1.85rem); line-height: 1.15; letter-spacing: -0.01em; }
+.story { display: grid; gap: 1.1rem; margin: 1.1rem 0 0; max-width: 38rem; }
+.story dt { color: var(--accent); }
+.story dd { margin: 0.15rem 0 0; }
+@media (max-width: 50rem) { .case, .role { grid-template-columns: minmax(0, 1fr); } }
+
+/* experience */
+.role h3 { font-size: clamp(1.25rem, 2.6vw, 1.5rem); }
+.role .org { color: var(--muted); margin-top: 0.15rem; }
+.role .summary { margin-top: 0.75rem; max-width: 38rem; }
+.role ul { margin: 0.9rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; max-width: 38rem; }
+.role li::marker { color: var(--accent); }
+.role .when { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.5; }
+.role .where { color: var(--muted); margin-top: 0.25rem; }
+
+/* skills */
+.list-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3rem); }
+.item { border-top: 1px solid var(--line); padding-block: 1.25rem 1.5rem; }
+.item h3 { font-weight: 700; font-size: 1.15rem; }
+.item p { margin-top: 0.35rem; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.chips li { font-family: var(--mono); font-size: 0.8125rem; line-height: 1.4; padding: 0.35rem 0.7rem; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); }
+.creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 clamp(1.5rem, 4vw, 3rem); margin-top: 2.5rem; }
+.cred { border-top: 1px solid var(--line); padding-block: 1.1rem 1rem; display: grid; gap: 0.2rem; }
+.cred .mono { color: var(--muted); }
+.cred strong { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+.cred span:last-child { color: var(--muted); }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 5vw, 4rem); }
+.monogram { width: 8.5rem; aspect-ratio: 1; max-width: 100%; display: grid; place-items: center; background: var(--fg); color: var(--bg); font-family: var(--display); font-weight: 800; font-size: 2.75rem; letter-spacing: -0.02em; border-radius: 2px; }
+.bio { display: grid; gap: 1.1rem; max-width: 38rem; font-size: 1.125rem; }
+.quote { margin: 1.25rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 38rem; }
+.quote p { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 3vw, 1.65rem); line-height: 1.25; text-wrap: balance; }
+.quote footer { margin-top: 0.75rem; color: var(--muted); }
+@media (max-width: 50rem) { .about { grid-template-columns: minmax(0, 1fr); } }
+
+/* contact */
+.contact h2 { font-weight: 800; font-size: clamp(1.9rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -0.02em; max-width: 36rem; }
+.contact .sub { margin-top: 1rem; color: var(--muted); max-width: 32rem; }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 2rem; }
+.email { font-family: var(--mono); font-size: clamp(1rem, 3vw, 1.25rem); padding: 0.6rem 0.9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 2px; overflow-wrap: anywhere; user-select: all; }
+.copy-status { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); min-height: 1.5em; }
+.elsewhere { margin-top: 1.25rem; display: grid; gap: 0.35rem; }
+.elsewhere .mono { color: var(--muted); }
+
+footer.site-foot { border-top: 1px solid var(--line); }
+footer.site-foot .wrap { padding-block: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; color: var(--muted); font-family: var(--mono); font-size: 0.75rem; }
+</style>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Savana Dempich</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="mono" style="color:var(--accent);margin-bottom:1rem">Senior strategic communications specialist · Change communications</p>
+        <h1>I approach communications with curiosity and turn ideas into impact.</h1>
+        <p class="lede">More than ten years leading strategic, executive and change communications for global companies and federal programs.</p>
+        <div class="cta-row">
+          <a class="btn" href="#work">See selected work</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+        <dl class="facts">
+          <dt>Based in</dt><dd>Jacksonville, NC</dd>
+          <dt>Relocating</dt><dd>Norfolk, VA area, summer 2027</dd>
+          <dt>Seeking</dt><dd>A full-time role, remote-ready</dd>
+        </dl>
+      </div>
+
+      <figure class="reach" aria-label="Audience reach across recent roles">
+        <figcaption class="mono">Audiences I have communicated to</figcaption>
+        <div class="reach-row"><strong>220,000+</strong><span>service members a year · Serco, Dept. of Labor program</span></div>
+        <div class="reach-row"><strong>5,000+</strong><span>employees in 16 regions · Veterans Health Administration</span></div>
+        <div class="reach-row"><strong>3,600</strong><span>employees daily in five regions · YouGov</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <p>Four projects from my last three roles, each with the challenge, what I did and what changed.</p>
+      </div>
+
+      <article class="case">
+        <div class="case-meta">
+          <dl class="meta-list">
+            <dt>Org</dt><dd>YouGov America</dd>
+            <dt>Years</dt><dd>2025 – 2026</dd>
+            <dt>Role</dt><dd>Senior Internal Communications Executive</dd>
+          </dl>
+          <div class="metric">
+            <strong>85%</strong>
+            <span class="mono">migration goal reached, with $750K less enterprise system spend</span>
+          </div>
+        </div>
+        <div>
+          <h3>Leading a global company through a systems change</h3>
+          <dl class="story">
+            <div><dt class="mono">Challenge</dt><dd>A global commercial organization was changing its products, its leadership and its internal technology at once, and employees needed to change how they worked.</dd></div>
+            <div><dt class="mono">Approach</dt><dd>Worked with Commercial and Product leaders to turn global strategy into clear narratives, then built communications that explained the reason for each change, its impact and what was expected of employees. Coached senior executives on visibility and transparency, and ran global town halls.</dd></div>
+            <div><dt class="mono">Result</dt><dd>The company reached its 85% migration target and cut enterprise system spend by $750K. Email open rates rose 20% and intranet views rose 30%.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <dl class="meta-list">
+            <dt>Org</dt><dd>YouGov America</dd>
+            <dt>Years</dt><dd>2025 – 2026</dd>
+            <dt>Role</dt><dd>Senior Internal Communications Executive</dd>
+          </dl>
+          <div class="metric">
+            <strong>−20%</strong>
+            <span class="mono">Jira help tickets after the intranet cleanup</span>
+          </div>
+        </div>
+        <div>
+          <h3>An intranet people can find things on</h3>
+          <dl class="story">
+            <div><dt class="mono">Challenge</dt><dd>Employees could not quickly find accurate information they needed to do their jobs.</dd></div>
+            <div><dt class="mono">Approach</dt><dd>Managed the intranet in its CMS, segmented content by audience, kept it current and removed outdated pages.</dd></div>
+            <div><dt class="mono">Result</dt><dd>Overall content fell 40%, which removed incorrect information and saved search time. Jira help tickets dropped 20%.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <dl class="meta-list">
+            <dt>Org</dt><dd>District Communications Group</dd>
+            <dt>Years</dt><dd>2023 – 2025</dd>
+            <dt>Role</dt><dd>Senior Strategic Communications Specialist</dd>
+          </dl>
+          <div class="metric">
+            <strong>+25%</strong>
+            <span class="mono">employee engagement across sessions of 4,000+</span>
+          </div>
+        </div>
+        <div>
+          <h3>Change communications for the VA</h3>
+          <dl class="story">
+            <div><dt class="mono">Challenge</dt><dd>The Veterans Health Administration was standardizing HR and rolling out IT systems to more than 5,000 employees in 16 regions.</dd></div>
+            <div><dt class="mono">Approach</dt><dd>Wrote about 10 deliverables a month, from newsletters and briefings to official tasker letters and issues communications. Ran monthly virtual events on Teams Live Events, built a media-training briefing used by 10+ executives, and kept every deliverable 508 compliant.</dd></div>
+            <div><dt class="mono">Result</dt><dd>Employee engagement rose 25%. A digital asset library and a set of templates let the team reuse material and cut turnaround time.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <dl class="meta-list">
+            <dt>Org</dt><dd>Serco North America</dd>
+            <dt>Years</dt><dd>2021 – 2023</dd>
+            <dt>Role</dt><dd>Strategic Communications Lead</dd>
+          </dl>
+          <div class="metric">
+            <strong>+35%</strong>
+            <span class="mono">earned media for a program serving 220,000 service members a year</span>
+          </div>
+        </div>
+        <div>
+          <h3>Marketing the Transition Assistance Program</h3>
+          <dl class="story">
+            <div><dt class="mono">Challenge</dt><dd>Raise visibility and participation in the Department of Labor's Veterans Employment and Training Service transition program, across internal and external audiences.</dd></div>
+            <div><dt class="mono">Approach</dt><dd>Led marketing with 30+ military installations and 45 partner organizations, wrote 50+ blogs, newsletters, white papers and press releases, and used data storytelling for briefs on 10+ congressional and testimonial hearings. Planned the annual TAP Summit for 500+ attendees on a $60K+ budget.</dd></div>
+            <div><dt class="mono">Result</dt><dd>Earned media grew 35%, stakeholder engagement grew 25% and reader engagement grew 20%.</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p>Nine years of remote work with distributed teams, from community management to executive and change communications.</p>
+      </div>
+
+      <article class="role">
+        <div>
+          <p class="when mono">May 2025 – Dec 2026</p>
+          <p class="where mono">Remote</p>
+        </div>
+        <div>
+          <h3>Senior Internal Communications Executive</h3>
+          <p class="org">YouGov America, Inc.</p>
+          <p class="summary">Led internal communications for a global commercial organization through changes in product, leadership and technology.</p>
+          <ul>
+            <li>Counseled senior executives and ran global town halls and monthly communications across five regions, reaching about 3,600 employees daily.</li>
+            <li>Led communications for the systems migration: 85% migration goal and $750K lower system spend.</li>
+            <li>Raised email open rates 20% and intranet views 30%.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role">
+        <div>
+          <p class="when mono">Nov 2023 – Feb 2025</p>
+          <p class="where mono">Remote</p>
+        </div>
+        <div>
+          <h3>Senior Strategic Communications Specialist</h3>
+          <p class="org">District Communications Group · Veterans Health Administration</p>
+          <p class="summary">Led internal strategic and customer-focused communications for HR standardization and IT system rollouts across 16 regions.</p>
+          <ul>
+            <li>Wrote and sent about 10 communications a month, including newsletters, briefings and tasker letters.</li>
+            <li>Ran monthly virtual events for 4,000+ people and lifted engagement 25%.</li>
+            <li>Built an intranet asset library and templates, and edited the DCG website with 100% alt text coverage.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role">
+        <div>
+          <p class="when mono">Mar 2021 – Nov 2023</p>
+          <p class="where mono">Remote</p>
+        </div>
+        <div>
+          <h3>Strategic Communications Lead</h3>
+          <p class="org">Serco North America · U.S. Department of Labor VETS-TAP</p>
+          <p class="summary">Led marketing and communications strategy for a program reaching more than 220,000 service members a year.</p>
+          <ul>
+            <li>Increased stakeholder engagement 25% and earned media 35%.</li>
+            <li>Planned the TAP Summit for 500+ attendees and managed a $60K+ budget.</li>
+            <li>Ran recurring town halls for internal audiences of 200+.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role">
+        <div>
+          <p class="when mono">Jul 2017 – Mar 2021</p>
+          <p class="where mono">Remote</p>
+        </div>
+        <div>
+          <h3>Social Media Community Manager</h3>
+          <p class="org">Zoro Tools Inc</p>
+          <p class="summary">Managed an online customer community and answered 150+ comments, messages and reviews a day.</p>
+          <ul>
+            <li>Raised customer satisfaction ratings 25% over six months.</li>
+            <li>Trained and mentored three community managers as lead, improving team efficiency 50% and cutting response times 20%.</li>
+            <li>Wrote social media policies that increased positive interactions 35% and cut negative feedback 15%.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Skills and credentials</h2>
+        <p>What I do best, and how I'm trained.</p>
+      </div>
+      <div class="list-grid">
+        <div class="item"><h3>Strategic communication</h3><p>Scalable strategies across email, social, intranet and web, tied to business KPIs.</p></div>
+        <div class="item"><h3>Channel and content strategy</h3><p>Getting the right message to the right audience at the right time in a global, matrixed company.</p></div>
+        <div class="item"><h3>Project leadership</h3><p>End-to-end projects and cross-functional work, with data-driven messages and clear storytelling.</p></div>
+      </div>
+      <ul class="chips" aria-label="Skills">
+        <li>Storytelling and data storytelling</li>
+        <li>Change communication</li>
+        <li>Business transformation</li>
+        <li>Leadership and mentorship</li>
+        <li>Research and data analytics</li>
+        <li>Google Analytics (GA4)</li>
+        <li>Project management</li>
+        <li>Strategic planning</li>
+        <li>Copywriting and editing</li>
+        <li>Social media</li>
+        <li>Training and development</li>
+        <li>Graphic and creative design</li>
+        <li>Adobe Illustrator, Photoshop, InDesign</li>
+      </ul>
+      <div class="creds">
+        <div class="cred"><span class="mono">2017</span><strong>Bachelor of Arts, Communications and English</strong><span>University of Wisconsin – Whitewater</span></div>
+        <div class="cred"><span class="mono">2025</span><strong>Google Digital Marketing and E-commerce Professional Certificate</strong><span>Google</span></div>
+        <div class="cred"><span class="mono">2026</span><strong>Unily Advanced CMS Administrator, Levels 100, 200 and 300</strong><span>Intranet service provider</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div>
+        <div class="section-head" style="margin-bottom:1.25rem"><h2>About</h2></div>
+        <div class="monogram" aria-hidden="true">SD</div>
+      </div>
+      <div>
+        <div class="bio">
+          <p>As a purposeful communications professional with 10+ years of experience, I specialize in crafting strategic communications, digital marketing, and media plans that drive engagement and support mission-driven initiatives. With a proven track record of working with diverse teams, I thrive in dynamic environments where I can leverage my hands-on expertise in developing high-impact content, managing strategies, and leading cross-functional collaborations.</p>
+          <p>Curiosity is innate to who I am (nosy, but in a professional, analytical way, if you will). It gives me genuine pleasure to learn, observe, and grow. Taking on new challenges outside my comfort zone is where I excel, both professionally and in life. If there is a hat, I am trying it on. The best compliment I've ever received is “Savana has an ability to excel in any role thrown at her,” and I didn't receive it from my mother.</p>
+        </div>
+        <blockquote class="quote">
+          <p>“Savana has the ability to thrive in any challenge thrown at her.”</p>
+          <footer class="mono">Colleague feedback</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <h2>Hiring for communications? Let's talk.</h2>
+      <p class="sub">I'm looking for a full-time role. Ask me anything. If I don't know the answer, I'll find out and get back to you.</p>
+      <div class="email-row">
+        <span class="email" id="email">savana.dempich@gmail.com</span>
+        <button class="btn" id="copy-email" type="button">Copy address</button>
+        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="elsewhere">
+        <p><a href="https://www.linkedin.com/in/savanadempich/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></p>
+        <p class="mono">Jacksonville, NC · relocating to the Norfolk, VA area in summer 2027</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Savana Dempich</span>
+    <span>Last updated December 2026</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var key = "portfolio-theme";
+  try {
+    var saved = localStorage.getItem(key);
+    if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved);
+  } catch (e) {}
+
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+
+  var out = document.getElementById("email");
+  var status = document.getElementById("copy-status");
+  function selectEmail() {
+    var range = document.createRange();
+    range.selectNodeContents(out);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    status.textContent = "Address selected. Press Ctrl+C or Cmd+C to copy.";
+  }
+  document.getElementById("copy-email").addEventListener("click", function () {
+    var text = out.textContent.trim();
+    try {
+      navigator.clipboard.writeText(text).then(function () {
+        status.textContent = "Copied";
+      }, selectEmail);
+    } catch (e) {
+      selectEmail();
+    }
+  });
+})();
+</script>
+
+</html>
